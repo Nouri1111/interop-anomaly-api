@@ -6,11 +6,13 @@ from app.schemas.anomaly import AnomalyCreate, AnomalyResponse
 
 from app.core.exceptions import NotFoundException, ConflictException
 
+
 class AnomalyService:
     """
     Service layer for anomaly business logic and state transitions.
     Handles creation, retrieval, and cancellation of anomalies.
     """
+
     def __init__(self, repo: AnomalyRepository = None):
         """Initialize the service with an in-memory repository."""
         self.repo = repo or AnomalyRepository()
@@ -27,7 +29,7 @@ class AnomalyService:
             oc_id=data.oc_id,
             address_id=data.address_id,
             description=data.description,
-            status=AnomalyStatus.ACKNOWLEDGED
+            status=AnomalyStatus.ACKNOWLEDGED,
         )
         self.repo.add(anomaly)
         return self._to_response(anomaly)
@@ -75,5 +77,5 @@ class AnomalyService:
             address_id=anomaly.address_id,
             description=anomaly.description,
             status=anomaly.status,
-            created_at=anomaly.created_at
+            created_at=anomaly.created_at,
         )

@@ -2,6 +2,7 @@ from typing import Dict, Optional
 from uuid import UUID
 from app.domain.anomaly import Anomaly
 
+
 class AnomalyRepository:
     def __init__(self):
         self._anomalies: Dict[UUID, Anomaly] = {}

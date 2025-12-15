@@ -10,7 +10,10 @@ class NotFoundException(Exception):
     """
     Exception for resources not found (404).
     """
-    def __init__(self, message: str = "Resource not found", details: Optional[str] = None):
+
+    def __init__(
+        self, message: str = "Resource not found", details: Optional[str] = None
+    ):
         self.message = message
         self.details = details
 
@@ -19,6 +22,7 @@ class ConflictException(Exception):
     """
     Exception for conflict errors (409).
     """
+
     def __init__(self, message: str = "Conflict", details: Optional[str] = None):
         self.message = message
         self.details = details

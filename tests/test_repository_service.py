@@ -33,5 +33,6 @@ def test_service_cancel_invalid_transition():
     data = AnomalyCreate(oc_id="OCW12", address_id="ADDRW12", description="valid description")
     created = service.create_anomaly(data)
     service.cancel_anomaly(created.id)
-    with pytest.raises(Exception):
+    from app.core.exceptions import ConflictException
+    with pytest.raises(ConflictException):
         service.cancel_anomaly(created.id)

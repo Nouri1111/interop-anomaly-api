@@ -1,10 +1,8 @@
-
 from fastapi import APIRouter, status, Request, Depends
 from app.schemas.anomaly import AnomalyCreate, AnomalyResponse, ErrorResponse
 from app.services.anomaly_service import AnomalyService
 from app.repositories.anomaly_repository import AnomalyRepository
 from uuid import UUID
-from app.core.exceptions import NotFoundException, ConflictException
 
 
 """
@@ -14,12 +12,19 @@ Provides endpoints to create, fetch, and cancel anomalies.
 router = APIRouter()
 
 repo_instance = AnomalyRepository()
+
+
 def get_service():
     """Dependency injector for AnomalyService with shared repository."""
     return AnomalyService(repo=repo_instance)
 
+
 @router.post("/", response_model=AnomalyResponse, status_code=status.HTTP_201_CREATED)
-async def create_anomaly(anomaly: AnomalyCreate, request: Request, service: AnomalyService = Depends(get_service)):
+async def create_anomaly(
+    anomaly: AnomalyCreate,
+    request: Request,
+    service: AnomalyService = Depends(get_service),
+):
     """
     Create a new anomaly. Status is set to ACKNOWLEDGED.
     Args:
@@ -32,8 +37,11 @@ async def create_anomaly(anomaly: AnomalyCreate, request: Request, service: Anom
     created = service.create_anomaly(anomaly)
     return created
 
+
 @router.get("/{anomaly_id}", response_model=AnomalyResponse)
-async def get_anomaly(anomaly_id: UUID, request: Request, service: AnomalyService = Depends(get_service)):
+async def get_anomaly(
+    anomaly_id: UUID, request: Request, service: AnomalyService = Depends(get_service)
+):
     """
     Fetch an anomaly by its ID.
     Args:
@@ -46,8 +54,15 @@ async def get_anomaly(anomaly_id: UUID, request: Request, service: AnomalyServic
     anomaly = service.get_anomaly(anomaly_id)
     return anomaly
 
-@router.post("/{anomaly_id}/cancel", response_model=AnomalyResponse, responses={409: {"model": ErrorResponse}})
-async def cancel_anomaly(anomaly_id: UUID, request: Request, service: AnomalyService = Depends(get_service)):
+
+@router.post(
+    "/{anomaly_id}/cancel",
+    response_model=AnomalyResponse,
+    responses={409: {"model": ErrorResponse}},
+)
+async def cancel_anomaly(
+    anomaly_id: UUID, request: Request, service: AnomalyService = Depends(get_service)
+):
     """
     Cancel an anomaly if its status is ACKNOWLEDGED. Transition to CANCELED.
     Args:

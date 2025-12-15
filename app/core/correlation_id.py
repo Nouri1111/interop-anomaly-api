@@ -1,10 +1,10 @@
 import uuid
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
-from starlette.types import ASGIApp
 from starlette.responses import Response
 
 CORRELATION_ID_HEADER = "X-Correlation-Id"
+
 
 class CorrelationIdMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):

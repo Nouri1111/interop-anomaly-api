@@ -3,9 +3,12 @@ from app.api.anomalies import router as anomalies_router
 from app.core.logging import setup_logging
 from app.core.correlation_id import CorrelationIdMiddleware
 from app.core.exceptions import (
-	NotFoundException, ConflictException,
-	not_found_exception_handler, conflict_exception_handler,
-	http_exception_handler, validation_exception_handler
+    NotFoundException,
+    ConflictException,
+    not_found_exception_handler,
+    conflict_exception_handler,
+    http_exception_handler,
+    validation_exception_handler,
 )
 from fastapi.exceptions import RequestValidationError, HTTPException
 
